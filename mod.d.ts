@@ -1,4 +1,4 @@
-/**
+/*
 * @license Apache-2.0
 *
 * Copyright (c) 2026 The Stdlib Authors.
@@ -16,17 +16,29 @@
 * limitations under the License.
 */
 
-'use strict';
+// TypeScript Version: 4.1
+
+/// <reference types="https://cdn.jsdelivr.net/gh/stdlib-js/types@main/index.d.ts"/>
+
+import { float32ndarray, typedndarray } from '@stdlib/types/ndarray';
 
 /**
-* Subtract a scalar constant from each element in an input one-dimensional single-precision floating-point ndarray and assign the results to elements in a one-dimensional single-precision floating-point output ndarray.
+* Subtracts a scalar constant from each element in an input one-dimensional single-precision floating-point ndarray and assigns the results to elements in a one-dimensional single-precision floating-point output ndarray.
 *
-* @module @stdlib/blas-ext-base-ndarray-swxsa
+* ## Notes
+*
+* -   The function expects the following ndarrays:
+*
+*     -   a one-dimensional input ndarray.
+*     -   a one-dimensional output ndarray.
+*     -   a zero-dimensional ndarray containing the scalar constant to subtract.
+*
+* @param arrays - array-like object containing ndarrays
+* @returns output ndarray
 *
 * @example
 * var Float32Vector = require( '@stdlib/ndarray-vector-float32' );
 * var Float32Tensor0D = require( '@stdlib/ndarray-tensor0d-float32' );
-* var swxsa = require( '@stdlib/blas-ext-base-ndarray-swxsa' );
 *
 * var x = new Float32Vector( [ -2.0, 1.0, 3.0, -5.0 ] );
 * var w = new Float32Vector( [ 0.0, 0.0, 0.0, 0.0 ] );
@@ -36,26 +48,9 @@
 * var out = swxsa( [ x, w, alpha ] );
 * // returns <ndarray>[ -7.0, -4.0, -2.0, -10.0 ]
 */
-
-// MODULES //
-
-var join = require( 'path' ).join;
-var tryRequire = require( '@stdlib/utils-try-require' );
-var isError = require( '@stdlib/assert-is-error' );
-var main = require( './main.js' );
-
-
-// MAIN //
-
-var swxsa;
-var tmp = tryRequire( join( __dirname, './native.js' ) );
-if ( isError( tmp ) ) {
-	swxsa = main;
-} else {
-	swxsa = tmp;
-}
+declare function swxsa( arrays: [ float32ndarray, float32ndarray, typedndarray<number> ] ): float32ndarray;
 
 
 // EXPORTS //
 
-module.exports = swxsa;
+export = swxsa;
